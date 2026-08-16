@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Console — Document Intelligence RAG</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="onboarding-backdrop" class="onboarding-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="onboarding-modal">
+      <span class="onboarding-kicker">Progetto di approfondimento personale</span>
+      <h2>A cosa serve questa console</h2>
+      <p>
+        Un documento bancario (un regolamento prodotto, una scheda informativa,
+        una policy interna) è spesso lungo, denso e cambia versione — cercarci
+        dentro a mano è lento e propenso a errori. Questa console fa domande in
+        linguaggio naturale sui documenti indicizzati e risponde **solo** citando
+        il punto esatto da cui ha preso l'informazione, rifiutando esplicitamente
+        quando non trova un fondamento sufficiente — invece di inventare.
+      </p>
+      <h3>Come si usa</h3>
+      <ul>
+        <li>Scrivi una domanda nella chat, come faresti con un collega esperto dei documenti.</li>
+        <li>Ogni risposta mostra le <strong>citazioni</strong> esatte usate per costruirla — clicca per vedere lo snippet.</li>
+        <li>Se la domanda è fuori tema o non trova fondamento nei documenti indicizzati, la console lo dice esplicitamente invece di rispondere a caso.</li>
+        <li>La libreria a destra mostra tutti i documenti attualmente indicizzati.</li>
+      </ul>
+      <h3>Perché l'ho costruita</h3>
+      <p>
+        Leggendo articoli online sul mercato bancario mi sono chiesto come potrebbero
+        essere organizzati davvero software e servizi per rispondere a esigenze
+        bancarie concrete — in questo caso, come far rispondere un sistema di ricerca
+        documentale senza che inventi risposte plausibili ma sbagliate. Questo
+        repository è il tentativo di costruirlo per intero, motore di retrieval e
+        interfaccia, non solo descriverlo.
+      </p>
+      <button id="onboarding-dismiss" class="onboarding-dismiss" autofocus>Ho capito, apri la console</button>
+    </div>
+  </div>
+
+  <div class="console">
+    <header>
+      <div class="header-row">
+        <div>
+          <h1>Console — ricerca documentale con citazioni</h1>
+          <p class="subtitle">Fai una domanda sui documenti bancari indicizzati. Ogni risposta è citata o esplicitamente rifiutata.</p>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Cambia tema" title="Cambia tema">☀︎</button>
+      </div>
+      <div id="stat-strip" class="stat-strip"></div>
+    </header>
+
+    <div class="layout">
+      <section class="chat-panel">
+        <div id="chat-log" class="chat-log"></div>
+        <form id="ask-form" class="ask-form">
+          <input id="query-input" type="text" placeholder="Es. quali sono le condizioni per il rimborso anticipato?" autocomplete="off" />
+          <button type="submit">Chiedi</button>
+        </form>
+        <div class="suggestions" id="suggestions"></div>
+      </section>
+
+      <aside class="library-panel">
+        <div class="panel-header"><h2>Libreria documenti</h2></div>
+        <ul id="document-list" class="document-list"></ul>
+      </aside>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

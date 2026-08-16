@@ -1,5 +1,6 @@
 """FastAPI service exposing the RAG pipeline over HTTP.
 
+`GET /` — chat console (static HTML/JS, no build step).
 `GET /healthz` — liveness, plus how many documents/chunks are indexed.
 `POST /ask` — natural-language question, returns the answer, whether it was
   grounded, and the citations backing it (empty when refused).
@@ -11,9 +12,11 @@ from __future__ import annotations
 
 import logging
 import os
+from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from docrag.embeddings.base import EmbeddingClient
@@ -27,6 +30,14 @@ from docrag.retrieval.retriever import Retriever
 logger = logging.getLogger("docrag")
 
 app = FastAPI(title="Document Intelligence RAG", version="0.1.0")
+
+_STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+app.mount("/static", StaticFiles(directory=_STATIC_DIR), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def console() -> FileResponse:
+    return FileResponse(_STATIC_DIR / "index.html")
 
 
 @app.exception_handler(Exception)

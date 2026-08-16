@@ -83,7 +83,7 @@ documenti sintetici / 36 chunk):
 | Tasso di risposta sulle query pertinenti | **91,7%** (11/12 — vedi il caso limite sotto) |
 | Tasso di rifiuto sulle query fuori tema | **100%** (7/7) |
 | Copertura test | **97%** |
-| Test totali | 58, tutti verdi |
+| Test totali | 60, tutti verdi |
 
 **Il caso limite, dichiarato non nascosto:** "Cosa succede se il bonifico
 istantaneo non va a buon fine?" recupera correttamente il chunk giusto
@@ -96,6 +96,19 @@ recupera un chunk sbagliato). Nessuna soglia singola separa correttamente
 questi due casi con TF-IDF — è il limite dichiarato di un embedding
 lessicale, non semantico, vedi `docs/adr/0003` per il dettaglio completo di
 come è stata calibrata la soglia.
+
+## Console chat (interfaccia)
+
+`make serve` espone anche una console a `http://localhost:8004/` (HTML/JS
+statico, nessuna build): un'interfaccia **conversazionale** (non un modulo
+di ricerca) dove ogni risposta porta un badge esplicito "fondata su
+citazioni" o "rifiutata", le citazioni cliccabili con lo snippet esatto, e
+una libreria documenti sempre visibile a fianco — invece di dover indovinare
+quali documenti sono indicizzati. Chip di domande suggerite per iniziare
+subito. Una modale al primo accesso spiega cosa fa la console e perché
+esiste, persistita in `localStorage`. Tema chiaro/scuro con palette
+dedicata (verde oliva/oro, ispirata a una biblioteca invece del solito blu
+da SaaS).
 
 ## Come si esegue
 
@@ -143,12 +156,29 @@ necessaria.
 - **Nessun dato bancario reale è stato usato.** Tutti i sei documenti del
   corpus sono testo originale scritto per questo progetto (`ingestion/corpus.py`),
   non estratti né parafrasati da fogli informativi reali di alcuna banca.
+- **Una soglia di similarità unica su query molto brevi resta fragile,
+  anche con stemming.** Trovato costruendo la console: "come funziona la
+  ricetta della carbonara?" (fuori tema) ottiene 0,168 di similarità con
+  un chunk sul mutuo — sopra soglia — perché condivide lo stem `funzion`
+  ("funziona" / "in funzione del rapporto LTV"), l'unico termine di
+  contenuto che i due testi hanno in comune dopo la rimozione delle
+  stopword. Il punteggio non è distinguibile da quello di query genuine
+  altrettanto brevi: "cosa succede se non pago le rate del mutuo?" (in
+  tema) ottiene 0,146, **più basso** del falso positivo fuori tema. Una
+  soglia scalare su cosine similarity non può separare questi due casi
+  senza perdere l'uno o l'altro — servirebbe un secondo segnale
+  indipendente (es. un minimo di stem di contenuto condivisi, non solo il
+  punteggio aggregato) per risolverlo strutturalmente. Non corretto in
+  questo repository perché la correzione minima possibile (alzare la
+  soglia) avrebbe comunque respinto query genuine ugualmente brevi — vedi
+  sopra i numeri misurati, non una scelta arbitraria.
 
 ## Decisioni architetturali
 
 - [`ADR-0001`](docs/adr/0001-embedding-provider-agnostic.md) — perché retrieval e sintesi non dipendono da un vendor specifico
 - [`ADR-0002`](docs/adr/0002-refuse-instead-of-hallucinate.md) — perché il rifiuto è il comportamento di default, non un caso limite
 - [`ADR-0003`](docs/adr/0003-stemming-and-threshold-calibration.md) — stemming italiano e calibrazione empirica della soglia (il processo, non solo il risultato)
+- [`ADR-0004`](docs/adr/0004-no-redis-no-blockchain.md) — perché Redis e blockchain non servono qui, e qual è la soglia oltre cui Redis servirebbe
 
 ## Nel contesto del portfolio
 

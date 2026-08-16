@@ -57,3 +57,15 @@ class TestAskEndpoint:
         assert citation["document_title"]
         assert citation["snippet"]
         assert citation["chunk_id"]
+
+
+class TestConsole:
+    def test_serves_the_chat_console_html(self):
+        response = client.get("/")
+        assert response.status_code == 200
+        assert "text/html" in response.headers["content-type"]
+        assert "Document Intelligence RAG" in response.text
+
+    def test_serves_static_assets(self):
+        response = client.get("/static/app.js")
+        assert response.status_code == 200

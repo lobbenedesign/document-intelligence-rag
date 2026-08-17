@@ -9,6 +9,26 @@ sentence-aware, retrieval con stemming italiano, risposte sempre citate,
 [![Python](https://img.shields.io/badge/python-3.11-blue)]()
 [![Coverage](https://img.shields.io/badge/coverage-97%25-green)]()
 
+## In breve
+
+Leggendo articoli online sul mercato bancario mi sono chiesto come potrebbe essere
+organizzato davvero un sistema che risponde a domande su documenti bancari lunghi e densi
+(fogli informativi, regolamenti, termini e condizioni) senza inventare risposte plausibili
+ma sbagliate — il rischio più concreto di qualunque sistema di ricerca basato su un
+modello linguistico. Questo repository è la mia risposta: un motore RAG che cita sempre
+la fonte esatta, e si rifiuta esplicitamente di rispondere quando non trova un fondamento
+sufficiente nei documenti indicizzati.
+
+**A cosa può servire**: è un esempio concreto di come si costruisce un sistema di ricerca
+documentale che preferisce dire "non lo so" a inventare — utile per chi vuole vedere
+citazione obbligatoria e rifiuto esplicito implementati e testati, non solo descritti.
+
+![Onboarding della console](docs/screenshots/onboarding.png)
+
+![Console di ricerca documentale con risposta citata dal vivo](docs/screenshots/console-in-use.png)
+
+---
+
 ## Problema
 
 "Intelligent document understanding" — comprensione automatica di documenti
@@ -182,7 +202,7 @@ necessaria.
 
 ## Nel contesto del portfolio
 
-Terzo repository di [`banca-sandbox`](../BANKING-PORTFOLIO/ROADMAP.md), scelto
+Terzo repository di [`banca-sandbox`](https://github.com/lobbenedesign/banca-sandbox), scelto
 dopo il repositioning del portfolio verso AI/ML/GenAI: un match diretto con
 "intelligent document understanding", una competenza citata esplicitamente
 come parte del lavoro quotidiano del team di riferimento. Stesso standard
